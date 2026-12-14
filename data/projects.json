@@ -1,0 +1,258 @@
+{
+  "projects": [
+    {
+      "published": true,
+      "title": "Superstore Profitability Analysis",
+      "id": "superstore",
+      "domain": "Business",
+      "capabilities": [
+        "Analysis",
+        "Visualization"
+      ],
+      "label": "Sales & Profitability",
+      "summary": "Analyzed sales and profit data to identify trends and opportunities for improvement using Python and Power BI.",
+      "finding": "Average profit per line turned negative at discounts of 25% and above.",
+      "tools": [
+        "Python",
+        "Power BI",
+        "EDA"
+      ],
+      "cover": "assets/uploads/super-subcategory.png",
+      "github": "https://github.com/OLUWAGBOTEMI009/SuperStore-Profitability-Analysis",
+      "question": "Where does a retail business make money, and where does it lose it?",
+      "data": "The Sample Superstore dataset from Tableau: 9,994 rows and 21 columns covering sales, profit, discounts, customers and geography.",
+      "method": "Checked for missing values and duplicates, converted date fields, added profit margin and order period fields, then compared categories, regions, discount levels and months in Pandas and Matplotlib.",
+      "facts": [
+        {
+          "value": "$17.7K",
+          "label": "total loss on Tables"
+        },
+        {
+          "value": "7.9%",
+          "label": "Central region margin, the lowest"
+        },
+        {
+          "value": "25%+",
+          "label": "discounts averaged a loss"
+        }
+      ],
+      "charts": [
+        {
+          "image": "assets/uploads/super-subcategory.png",
+          "title": "Profit by sub-category",
+          "caption": "Tables, Bookcases and Supplies are the only sub-categories with a total loss."
+        },
+        {
+          "image": "assets/uploads/super-discount.png",
+          "title": "Average profit by discount level",
+          "caption": "Average profit is positive up to the 20% band and negative from 25% upwards."
+        },
+        {
+          "image": "assets/uploads/super-region.png",
+          "title": "Sales and profit margin by region",
+          "caption": "West leads on sales and margin. Central has the lowest margin."
+        },
+        {
+          "image": "assets/uploads/super-monthly.png",
+          "title": "Monthly sales trend",
+          "caption": "Sales tend to peak late in the year; the highest month was November 2017."
+        }
+      ],
+      "recommendations": [
+        "Review discounts of 25% and above before approving them.",
+        "Review pricing and sourcing for Tables, Bookcases and Supplies.",
+        "Investigate why Central earns a much lower margin than West and East."
+      ],
+      "limits": "The data is a public sample dataset. The patterns are associations and do not prove that discounts alone caused the losses."
+    },
+    {
+      "published": true,
+      "title": "Telco Customer Churn Analysis",
+      "id": "churn",
+      "domain": "Business",
+      "capabilities": [
+        "Analysis"
+      ],
+      "label": "Customer Retention",
+      "summary": "Exploratory data analysis to identify key drivers of customer churn using Python.",
+      "finding": "Month-to-month customers churned at 42.7%, against 2.8% on two-year contracts.",
+      "tools": [
+        "Python",
+        "Pandas",
+        "Cohort Analysis",
+        "Business Insights"
+      ],
+      "cover": "assets/uploads/churn-contract.png",
+      "github": "https://github.com/OLUWAGBOTEMI009/Telco-Customer-Churn-Analysis",
+      "question": "Which customers are leaving, and where should retention effort go first?",
+      "data": "The IBM Telco Customer Churn dataset: 7,043 customer records. 11 records without total charges were removed, leaving 7,032.",
+      "method": "Cleaned and typed the data in Pandas, compared churn by tenure, contract, internet service and monthly charges, then grouped customers by contract and service to find the highest-risk segment.",
+      "facts": [
+        {
+          "value": "26.5%",
+          "label": "overall churn rate"
+        },
+        {
+          "value": "55.5%",
+          "label": "of churners left within 12 months"
+        },
+        {
+          "value": "54.6%",
+          "label": "churn: month-to-month fiber"
+        }
+      ],
+      "charts": [
+        {
+          "image": "assets/uploads/churn-contract.png",
+          "title": "Churn rate by contract type",
+          "caption": "Churn falls sharply as contract length rises: 42.7%, 11.3% and 2.8%."
+        },
+        {
+          "image": "assets/uploads/churn-tenure.png",
+          "title": "Churn by customer tenure",
+          "caption": "Customers who left are concentrated in their first year."
+        },
+        {
+          "image": "assets/uploads/churn-internet.png",
+          "title": "Churn rate by internet service",
+          "caption": "Fiber optic customers churn far more often than DSL customers."
+        }
+      ],
+      "recommendations": [
+        "Offer month-to-month customers an incentive to move to annual contracts.",
+        "Run an onboarding program during months 1 to 6.",
+        "Check service quality and price sensitivity for month-to-month fiber customers."
+      ],
+      "limits": "This is exploratory analysis, not a predictive model. A 5-point churn reduction in the highest-risk segment would keep about 106 customers, roughly $111,000 a year at $87.02 a month. That is a scenario, not a measured result."
+    },
+    {
+      "published": true,
+      "title": "Nigeria Food Price Monitoring",
+      "id": "food-prices",
+      "domain": "Markets",
+      "capabilities": [
+        "Analysis",
+        "Visualization"
+      ],
+      "label": "Food Prices",
+      "summary": "Analyzed food price data across Nigerian states and markets to uncover regional disparities, price volatility, and inflation-like trends using Python and Power BI.",
+      "finding": "The average price index fell about 9% between November 2024 and June 2025.",
+      "tools": [
+        "Python",
+        "Power BI",
+        "Excel"
+      ],
+      "cover": "assets/uploads/food-index.png",
+      "github": "https://github.com/OLUWAGBOTEMI009/Nigeria-Food-Price-Monitoring",
+      "question": "How do food prices differ across items, states and outlets, and how are they moving?",
+      "data": "Nigerian food price records by date, state, local government area, outlet type and food item, November 2024 to June 2025.",
+      "method": "Removed duplicate rows, derived month and year fields, compared prices by item, state and outlet type, measured volatility with the coefficient of variation and built a simple price index.",
+      "facts": [
+        {
+          "value": "~9%",
+          "label": "fall in the price index"
+        },
+        {
+          "value": "~50%",
+          "label": "price variation for maize"
+        },
+        {
+          "value": "~14%",
+          "label": "price variation for garri, the lowest"
+        }
+      ],
+      "charts": [
+        {
+          "image": "assets/uploads/food-index.png",
+          "title": "Food price index",
+          "caption": "Index of average prices, first month = 100."
+        },
+        {
+          "image": "assets/uploads/food-volatility.png",
+          "title": "Price volatility by food item",
+          "caption": "Maize prices varied most and garri least. This spread includes differences between places as well as over time."
+        }
+      ],
+      "recommendations": [
+        "Track maize and sorghum closely, since their prices vary most.",
+        "Compare states and outlet types before choosing where to buy.",
+        "Collect a longer series before drawing conclusions about seasons."
+      ],
+      "limits": "Eight months of data cannot establish a seasonal pattern. The index is a simple average across items and is not an official inflation measure."
+    },
+    {
+      "published": false,
+      "title": "Stock Market Analysis",
+      "id": "stocks",
+      "domain": "Markets",
+      "capabilities": [
+        "Forecasting"
+      ],
+      "label": "Time Series",
+      "summary": "Time series analysis and forecasting of stock prices using R and ggplot2.",
+      "finding": "",
+      "tools": [
+        "R",
+        "ggplot2",
+        "Forecast"
+      ],
+      "cover": "assets/uploads/stocks.svg",
+      "github": "",
+      "question": "",
+      "data": "",
+      "method": "",
+      "facts": [],
+      "charts": [],
+      "recommendations": [],
+      "limits": ""
+    },
+    {
+      "published": true,
+      "title": "Cafe Data Cleaning",
+      "id": "cafe",
+      "domain": "Business",
+      "capabilities": [
+        "Data Preparation"
+      ],
+      "label": "Data Quality",
+      "summary": "Data cleaning and preprocessing for a cafe dataset using Python.",
+      "finding": "Turned 10,000 messy records into 9,540 analysis-ready rows.",
+      "tools": [
+        "Python",
+        "Pandas"
+      ],
+      "cover": "assets/uploads/cafe.svg",
+      "github": "https://github.com/OLUWAGBOTEMI009/Projects/blob/fb8d623532863802d83eb9418d1082d4ec4fb5a0/Cafe_Sales%20Data_Cleanig.md",
+      "question": "How can a sales file full of gaps and error values be made usable?",
+      "data": "A cafe sales file of 10,000 rows and 8 columns with missing values, 'UNKNOWN' and 'ERROR' entries and numbers stored as text.",
+      "method": "Standardised invalid entries, removed rows without a valid date, filled missing categories with the most common value and missing quantities and prices with 3, converted data types and recalculated sales.",
+      "facts": [
+        {
+          "value": "10,000",
+          "label": "raw rows"
+        },
+        {
+          "value": "9,540",
+          "label": "rows after cleaning"
+        },
+        {
+          "value": "8",
+          "label": "columns checked and typed"
+        }
+      ],
+      "charts": [
+        {
+          "image": "assets/uploads/cafe.svg",
+          "title": "Rows before and after cleaning",
+          "caption": "460 rows without a valid transaction date were removed."
+        }
+      ],
+      "recommendations": [
+        "Validate entries when they are recorded to stop error values appearing.",
+        "Make location and payment method required fields.",
+        "Flag filled values so later analysis can exclude them."
+      ],
+      "limits": "Filled values are estimates. Location and payment method had many gaps, so results by those fields should be treated with caution."
+    }
+  ]
+}

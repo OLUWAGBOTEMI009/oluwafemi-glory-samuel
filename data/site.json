@@ -1,0 +1,68 @@
+{
+  "name": "Oluwafemi Glory Samuel",
+  "tagline": "Turning raw data into better decisions",
+  "headline": "Data Analyst · Visualization Expert · Problem Solver",
+  "intro": "I'm Oluwafemi Glory Samuel. I transform raw data into actionable insights through statistical analysis, data visualization and predictive modeling.",
+  "availability": "Open to new roles, freelance projects and collaborations",
+  "photo": "",
+  "cv": "",
+  "quote": "Data is the raw material. Analysis is the tool. Better decisions are the outcome.",
+  "about": [
+    "I'm a passionate data analyst with 3+ years of experience transforming raw data into actionable insights. I specialize in statistical analysis, data visualization, and predictive modeling to help businesses make data-driven decisions.",
+    "My approach combines technical expertise with a keen business acumen, ensuring that complex data stories are communicated clearly to stakeholders at all levels."
+  ],
+  "stats": [
+    {
+      "value": "3+",
+      "label": "Years of experience"
+    },
+    {
+      "value": "20+",
+      "label": "Projects completed"
+    },
+    {
+      "value": "15+",
+      "label": "Happy clients"
+    },
+    {
+      "value": "4",
+      "label": "Industries served"
+    }
+  ],
+  "skills": [
+    {
+      "title": "Analysis & Modeling",
+      "description": "Exploratory and statistical analysis, cohort analysis and predictive modeling.",
+      "tools": [
+        "Python",
+        "Pandas",
+        "R",
+        "Forecast"
+      ]
+    },
+    {
+      "title": "Data Management",
+      "description": "Cleaning, preparing and querying data so results can be trusted.",
+      "tools": [
+        "SQL",
+        "Excel",
+        "Pandas"
+      ]
+    },
+    {
+      "title": "Visualization & BI",
+      "description": "Clear charts and dashboards that explain complex data to stakeholders.",
+      "tools": [
+        "Power BI",
+        "Tableau",
+        "ggplot2"
+      ]
+    }
+  ],
+  "experience": [],
+  "email": "oluwafemiglorysamuel@gmail.com",
+  "phone": "+234 902 579 1312",
+  "location": "Lagos, Nigeria",
+  "linkedin": "https://www.linkedin.com/in/glory-oluwafemi-020919248",
+  "github": "https://github.com/OLUWAGBOTEMI009/Projects"
+}
