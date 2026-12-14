@@ -1,197 +1,138 @@
-// ===== DOM Elements =====
-const navbar = document.querySelector('.navbar');
-const navMenu = document.querySelector('.nav-menu');
-const navLinks = document.querySelectorAll('.nav-menu a');
-const hamburger = document.querySelector('.hamburger');
-const sections = document.querySelectorAll('section');
-const contactForm = document.getElementById('contactForm');
-const modal = document.getElementById('projectModal');
-const modalBody = document.getElementById('modalBody');
-const closeModal = document.querySelector('.close');
-const projectButtons = document.querySelectorAll('.project-btn');
+// All text and projects come from data/site.json and data/projects.json.
+const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const list = (v) => (Array.isArray(v) ? v.filter(Boolean) : []);
+const safeUrl = (v) => (/^\s*javascript:/i.test(v || '') ? '' : esc(v));
+const slug = (p) => (p.id || p.title || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const tags = (t) => '<ul class="tags">' + list(t).map((x) => `<li>${esc(x)}</li>`).join('') + '</ul>';
+const ext = 'target="_blank" rel="noopener noreferrer"';
+const NO_IMAGE = 'assets/uploads/stocks.svg';
 
-// ===== Typing Effect =====
-const typingElement = document.querySelector('.typing-text');
-const phrases = ['Data Analyst', 'Problem Solver', 'Visualization Expert', 'Insight Creator'];
-let phraseIndex = 0;
-let charIndex = 0;
-let isDeleting = false;
-let typingSpeed = 100;
+// Mobile menu
+const menu = $('#menu');
+const burger = $('.burger');
+function setMenu(open) {
+  menu.classList.toggle('open', open);
+  burger.setAttribute('aria-expanded', open);
+}
+burger.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
 
-function typeEffect() {
-    const currentPhrase = phrases[phraseIndex];
-    
-    if (isDeleting) {
-        typingElement.textContent = currentPhrase.substring(0, charIndex - 1);
-        charIndex--;
-    } else {
-        typingElement.textContent = currentPhrase.substring(0, charIndex + 1);
-        charIndex++;
-    }
-
-    if (!isDeleting && charIndex === currentPhrase.length) {
-        isDeleting = true;
-        typingSpeed = 50; // Pause at end
-        setTimeout(() => typingSpeed = 100, 1000);
-    } else if (isDeleting && charIndex === 0) {
-        isDeleting = false;
-        phraseIndex = (phraseIndex + 1) % phrases.length;
-        typingSpeed = 100;
-    }
-
-    setTimeout(typeEffect, typingSpeed);
+function showCommon(site) {
+  document.querySelectorAll('[data-cv]').forEach((a) => { a.hidden = !site.cv; if (site.cv) a.href = site.cv; });
+  if (!list(site.experience).length) document.querySelectorAll('a[href$="#experience"]').forEach((a) => { a.parentElement.hidden = true; });
 }
 
-// Start typing effect when page loads
-window.addEventListener('load', () => {
-    setTimeout(typeEffect, 500);
-});
+function showHome(site, projects) {
+  document.querySelectorAll('[data-text]').forEach((el) => { el.textContent = site[el.dataset.text] || ''; el.hidden = !site[el.dataset.text]; });
+  $('#headline').innerHTML = esc(site.headline || site.name).replace(/·/g, '<em>&middot;</em>');
+  if (site.photo) $('#photo').src = site.photo;
 
-// ===== Mobile Menu Toggle =====
-hamburger.addEventListener('click', () => {
-    hamburger.classList.toggle('active');
-    navMenu.classList.toggle('active');
-});
+  $('.cards').innerHTML = projects.map((p, i) => {
+    const link = 'project.html?p=' + encodeURIComponent(slug(p));
+    return `<article class="card" data-domain="${esc(p.domain)}" data-cap="${esc(list(p.capabilities).join('|'))}">
+      <a class="cover" href="${link}" tabindex="-1" aria-hidden="true"><span class="no">${String(i + 1).padStart(2, '0')}</span>
+        ${list(p.capabilities).length ? `<span class="badge">${esc(p.capabilities[0])}</span>` : ''}<img src="${safeUrl(p.cover) || NO_IMAGE}" alt="" loading="lazy"></a>
+      <div class="card-body"><p class="eyebrow">${[p.domain, p.label].filter(Boolean).map(esc).join(' &middot; ')}</p>
+        <h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p>${p.finding ? `<p class="key">${esc(p.finding)}</p>` : ''}${tags(p.tools)}
+        <div class="card-links"><a href="${link}" aria-label="Read case study: ${esc(p.title)}">Read case study &rarr;</a>
+        ${p.github ? `<a href="${safeUrl(p.github)}" ${ext}>GitHub &#8599;</a>` : ''}</div></div></article>`;
+  }).join('');
+  setUpFilters(projects);
 
-// Close mobile menu when clicking a link
-navLinks.forEach(link => {
-    link.addEventListener('click', () => {
-        hamburger.classList.remove('active');
-        navMenu.classList.remove('active');
-    });
-});
+  $('#skills').innerHTML = list(site.skills).map((s, i) => `<article class="cap"><span class="num">${String(i + 1).padStart(2, '0')}</span><h3>${esc(s.title)}</h3><p>${esc(s.description)}</p>${tags(s.tools)}</article>`).join('');
+  $('#about-text').innerHTML = list(site.about).map((t) => `<p>${esc(t)}</p>`).join('');
+  $('#stats').innerHTML = list(site.stats).map((s) => `<div><dt>${esc(s.label)}</dt><dd>${esc(s.value)}</dd></div>`).join('');
+  $('#experience').hidden = !list(site.experience).length;
+  $('#timeline').innerHTML = list(site.experience).map((j) => `<li><span class="when">${esc(j.dates)}</span><div><h3>${[j.title, j.organization].filter(Boolean).map(esc).join(' &middot; ')}</h3><p>${esc(j.description)}</p></div></li>`).join('');
 
-// ===== Active Navigation on Scroll =====
-window.addEventListener('scroll', () => {
-    let current = '';
-    
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-        const sectionHeight = section.clientHeight;
-        if (pageYOffset >= sectionTop - 200) {
-            current = section.getAttribute('id');
-        }
-    });
-
-    navLinks.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href').slice(1) === current) {
-            link.classList.add('active');
-        }
-    });
-});
-
-// ===== Smooth Scroll for Navigation Links =====
-navLinks.forEach(link => {
-    link.addEventListener('click', (e) => {
-        e.preventDefault();
-        const targetId = link.getAttribute('href');
-        const targetSection = document.querySelector(targetId);
-        targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-});
-
-
-projectButtons.forEach(button => {
-    button.addEventListener('click', () => {
-        const projectKey = button.getAttribute('data-project');
-        const project = projectDetails[projectKey];
-        
-        if (project) {
-            modalBody.innerHTML = `
-                <h3 class="modal-project-title">${project.title}</h3>
-                <p class="modal-project-desc">${project.description}</p>
-                <ul class="modal-project-details">
-                    ${project.details.map(detail => `<li>${detail}</li>`).join('')}
-                </ul>
-            `;
-            modal.style.display = 'flex';
-            document.body.style.overflow = 'hidden'; // Prevent scrolling
-        }
-    });
-});
-
-// Close modal
-closeModal.addEventListener('click', () => {
-    modal.style.display = 'none';
-    document.body.style.overflow = 'auto';
-});
-
-window.addEventListener('click', (e) => {
-    if (e.target === modal) {
-        modal.style.display = 'none';
-        document.body.style.overflow = 'auto';
-    }
-});
-
-// ===== Contact Form Submission =====
-contactForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    
-    // Simple validation and feedback
-    const formData = new FormData(contactForm);
-    const name = formData.get('name');
-    const email = formData.get('email');
-    const message = formData.get('message');
-    
-    if (name && email && message) {
-        // Simulate successful submission
-        alert('Thank you for your message! I will get back to you soon.');
-        contactForm.reset();
-    } else {
-        alert('Please fill in all fields.');
-    }
-});
-
-// ===== Animate Skill Bars on Scroll =====
-const skillBars = document.querySelectorAll('.skill-level');
-
-function animateSkillBars() {
-    skillBars.forEach(bar => {
-        const barPosition = bar.getBoundingClientRect().top;
-        const screenPosition = window.innerHeight / 1.3;
-        
-        if (barPosition < screenPosition) {
-            // Width is already set in inline style, we just need to trigger animation
-            // But we can add a class to ensure it animates from 0
-            bar.style.transition = 'width 1s ease-in-out';
-        }
-    });
+  const row = (label, value, href, extra = '') => `<a class="row" href="${safeUrl(href)}" ${extra}><span>${label}</span><b>${value}</b></a>`;
+  $('#contact-rows').innerHTML =
+    (site.email ? row('Email', esc(site.email), 'mailto:' + site.email) : '') +
+    (site.phone ? row('Phone', esc(site.phone), 'tel:' + site.phone.replace(/[^+\d]/g, '')) : '') +
+    (site.linkedin ? row('LinkedIn', 'Connect &#8599;', site.linkedin, ext) : '') +
+    (site.github ? row('GitHub', 'Explore repositories &#8599;', site.github, ext) : '') +
+    (site.cv ? row('Curriculum vitae', 'Download CV &darr;', site.cv, 'download') : '') +
+    (site.location ? `<p class="place">${esc(site.location)}</p>` : '');
 }
 
-window.addEventListener('scroll', animateSkillBars);
-window.addEventListener('load', animateSkillBars);
-
-// ===== Sticky Navbar Background Change =====
-window.addEventListener('scroll', () => {
-    if (window.scrollY > 100) {
-        navbar.style.backgroundColor = 'rgba(255, 255, 255, 0.95)';
-        navbar.style.backdropFilter = 'blur(10px)';
-    } else {
-        navbar.style.backgroundColor = 'var(--white)';
-        navbar.style.backdropFilter = 'none';
-    }
-});
-
-// ===== Add some entrance animations (optional) =====
-// Simple fade-in on scroll using Intersection Observer
-const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-};
-
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.style.opacity = '1';
-            entry.target.style.transform = 'translateY(0)';
-        }
+// Filters are built from the categories your projects actually use
+function setUpFilters(projects) {
+  const chosen = { cap: 'All', domain: 'All' };
+  const values = {
+    cap: [...new Set(projects.flatMap((p) => list(p.capabilities)))],
+    domain: [...new Set(projects.map((p) => p.domain).filter(Boolean))],
+  };
+  for (const group in values) {
+    $('#f-' + group).insertAdjacentHTML('beforeend', ['All', ...values[group]].map((v) => `<button type="button" data-group="${group}" data-value="${esc(v)}">${esc(v)}</button>`).join(''));
+  }
+  const cards = document.querySelectorAll('.card');
+  const buttons = document.querySelectorAll('[data-group]');
+  function apply() {
+    let shown = 0;
+    cards.forEach((card) => {
+      const fitsCap = chosen.cap === 'All' || card.dataset.cap.split('|').includes(chosen.cap);
+      const fitsDomain = chosen.domain === 'All' || card.dataset.domain === chosen.domain;
+      card.hidden = !(fitsCap && fitsDomain);
+      if (!card.hidden) shown++;
     });
-}, observerOptions);
+    buttons.forEach((b) => b.setAttribute('aria-pressed', chosen[b.dataset.group] === b.dataset.value));
+    $('.cards').classList.toggle('filtered', shown < cards.length);
+    $('#empty').hidden = shown > 0;
+    $('#count').innerHTML = '<b>' + shown + '</b>' + (shown === 1 ? 'case study' : 'case studies');
+  }
+  buttons.forEach((b) => b.addEventListener('click', () => { chosen[b.dataset.group] = b.dataset.value; apply(); }));
+  apply();
+}
 
-document.querySelectorAll('section > .container').forEach(section => {
-    section.style.opacity = '0';
-    section.style.transform = 'translateY(20px)';
-    section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-    observer.observe(section);
+function showProject(site, projects) {
+  const wanted = new URLSearchParams(location.search).get('p');
+  const i = projects.findIndex((p) => slug(p) === wanted);
+  if (i < 0) {
+    $('#case').innerHTML = '<section class="hero case-hero"><div class="wrap"><h1>Project not found</h1><a class="btn" href="index.html#projects">See all projects</a></div></section>';
+    return;
+  }
+  const p = projects[i];
+  const next = projects[(i + 1) % projects.length];
+  document.title = p.title + ' | ' + site.name;
+  const block = (cls, eyebrow, title, content) => `<section class="section ${cls}"><div class="wrap split"><div><p class="eyebrow">${eyebrow}</p><h2>${title}</h2></div><div>${content}</div></div></section>`;
+  const facts = list(p.facts);
+  const charts = list(p.charts).filter((c) => c.image);
+  let out = `<section class="hero case-hero"><div class="wrap"><a class="back" href="index.html#projects">&larr; Back to selected work</a>
+    <p class="kicker">${[p.domain, p.label].filter(Boolean).map(esc).join(' &middot; ')}</p><h1>${esc(p.title)}</h1><p class="lead">${esc(p.summary)}</p>${tags(p.tools)}
+    ${p.github ? `<div class="actions"><a class="btn btn-ghost" href="${safeUrl(p.github)}" ${ext}>View on GitHub &#8599;</a></div>` : ''}</div></section>`;
+  if (p.question || p.data || p.method) {
+    out += block('paper', 'The question', esc(p.question), (p.data ? `<h3>Data</h3><p>${esc(p.data)}</p>` : '') + (p.method ? `<h3>Method</h3><p>${esc(p.method)}</p>` : ''));
+  }
+  if (facts.length || charts.length) {
+    out += `<section class="section cream"><div class="wrap"><p class="eyebrow">Findings</p><h2>What the data showed</h2>
+      <div class="facts">${facts.map((f) => `<div><b>${esc(f.value)}</b><span>${esc(f.label)}</span></div>`).join('')}</div>
+      <div class="figs">${charts.map((c) => `<figure><a href="${safeUrl(c.image)}"><img src="${safeUrl(c.image)}" alt="${esc(c.title)}"></a><figcaption>${esc(c.caption)}</figcaption></figure>`).join('')}</div></div></section>`;
+  }
+  if (list(p.recommendations).length) {
+    out += block('navy', 'Recommendations', 'From findings to action.', '<ul class="recs">' + list(p.recommendations).map((x) => `<li>${esc(x)}</li>`).join('') + '</ul>');
+  }
+  const nextLink = next !== p ? `<p class="next"><a href="project.html?p=${encodeURIComponent(slug(next))}">Next case study: ${esc(next.title)} &rarr;</a></p>` : '';
+  out += p.limits ? block('paper', 'Limits', 'What this does not show.', `<p>${esc(p.limits)}</p>${nextLink}`) : `<section class="section paper"><div class="wrap">${nextLink}</div></section>`;
+  $('#case').innerHTML = out;
+}
+
+const load = (file) => fetch(file, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(file); return r.json(); });
+
+Promise.all([load('data/site.json'), load('data/projects.json')]).then(([site, data]) => {
+  const projects = list(data.projects).filter((p) => p.published !== false);
+  showCommon(site);
+  if ($('#case')) showProject(site, projects);
+  else showHome(site, projects);
+
+  // Content arrives after the page opens, so jump to the requested section again
+  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+
+  const links = menu.querySelectorAll('a');
+  const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
+    if (entry.isIntersecting) links.forEach((a) => a.classList.toggle('active', a.hash === '#' + entry.target.id));
+  }), { rootMargin: '-40% 0px -55% 0px' });
+  document.querySelectorAll('main > section').forEach((s) => observer.observe(s));
+}).catch(() => {
+  $('#main').insertAdjacentHTML('afterbegin', '<p class="notice">The content could not be loaded. Check the files in the data folder, and view the site online rather than opening the file directly.</p>');
 });

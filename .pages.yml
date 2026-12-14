@@ -1,0 +1,92 @@
+media:
+  input: assets/uploads
+  output: assets/uploads
+
+content:
+  - name: projects
+    label: Projects
+    type: file
+    path: data/projects.json
+    format: json
+    fields:
+      - name: projects
+        label: Projects (top of the list shows first)
+        type: object
+        list: true
+        fields:
+          - { name: published, label: Show on website, type: boolean, default: false }
+          - { name: title, label: Title, type: string, required: true }
+          - { name: id, label: "Web address name, e.g. sales-forecast", type: string }
+          - { name: domain, label: Domain, type: select, options: { values: [Business, Markets, Health, Finance, Other] } }
+          - { name: capabilities, label: Capabilities, type: select, options: { multiple: true, values: [Analysis, Visualization, Forecasting, Data Preparation] } }
+          - { name: label, label: "Topic, e.g. Customer Retention", type: string }
+          - { name: summary, label: Short summary, type: text }
+          - { name: finding, label: Main finding, type: text }
+          - { name: tools, label: Tools, type: string, list: true }
+          - { name: cover, label: Cover image, type: image }
+          - { name: github, label: GitHub link, type: string }
+          - { name: question, label: Question, type: text }
+          - { name: data, label: Data, type: text }
+          - { name: method, label: Method, type: text }
+          - name: facts
+            label: Key figures
+            type: object
+            list: true
+            fields:
+              - { name: value, label: Figure, type: string }
+              - { name: label, label: What it means, type: string }
+          - name: charts
+            label: Charts
+            type: object
+            list: true
+            fields:
+              - { name: image, label: Image, type: image }
+              - { name: title, label: Title, type: string }
+              - { name: caption, label: Caption, type: text }
+          - { name: recommendations, label: Recommendations, type: string, list: true }
+          - { name: limits, label: Limits, type: text }
+
+  - name: profile
+    label: Profile and experience
+    type: file
+    path: data/site.json
+    format: json
+    fields:
+      - { name: name, label: Name, type: string }
+      - { name: tagline, label: Line above headline, type: string }
+      - { name: headline, label: Headline, type: string }
+      - { name: intro, label: Introduction, type: text }
+      - { name: availability, label: Availability line, type: string }
+      - { name: photo, label: Your photo, type: image }
+      - { name: cv, label: CV (PDF), type: file }
+      - { name: quote, label: Quote, type: text }
+      - { name: about, label: About paragraphs, type: text, list: true }
+      - name: stats
+        label: Figures
+        type: object
+        list: true
+        fields:
+          - { name: value, label: Figure, type: string }
+          - { name: label, label: Label, type: string }
+      - name: skills
+        label: Skill groups
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: description, label: Description, type: text }
+          - { name: tools, label: Tools, type: string, list: true }
+      - name: experience
+        label: Work experience (newest first)
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Job title, type: string }
+          - { name: organization, label: Organization, type: string }
+          - { name: dates, label: "Dates, e.g. 2024 - Present", type: string }
+          - { name: description, label: What you did, type: text }
+      - { name: email, label: Email, type: string }
+      - { name: phone, label: Phone, type: string }
+      - { name: location, label: Location, type: string }
+      - { name: linkedin, label: LinkedIn link, type: string }
+      - { name: github, label: GitHub link, type: string }

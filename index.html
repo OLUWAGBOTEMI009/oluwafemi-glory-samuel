@@ -1,328 +1,98 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Data Analyst Portfolio</title>
-    <!-- Google Fonts & Font Awesome -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
-    />
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <!-- Header & Navigation -->
-    <header>
-      <nav class="navbar">
-        <div class="nav-brand">Data<span>Analyst</span></div>
-        <ul class="nav-menu">
-          <li><a href="#home" class="active">Home</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-        <div class="hamburger">
-          <span class="bar"></span>
-          <span class="bar"></span>
-          <span class="bar"></span>
-        </div>
-      </nav>
-    </header>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oluwafemi Glory Samuel | Data Analyst</title>
+  <meta name="description" content="Portfolio of Oluwafemi Glory Samuel, data analyst in Lagos, Nigeria: sales, customer churn and food price case studies." />
+  <meta property="og:title" content="Oluwafemi Glory Samuel | Data Analyst" />
+  <meta property="og:description" content="Portfolio of Oluwafemi Glory Samuel, data analyst in Lagos, Nigeria: sales, customer churn and food price case studies." />
+  <meta name="theme-color" content="#0d1b3e" />
+  <link rel="icon" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="assets/icons/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <nav class="wrap">
+      <a class="brand" href="index.html"><strong>Oluwafemi Glory Samuel</strong><span>Data Analysis &middot; Visualization &middot; Insight</span></a>
+      <ul class="menu" id="menu"><li><a href="#projects">Work</a></li><li><a href="#capabilities">Capabilities</a></li><li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li><li><a href="#contact">Contact</a></li></ul>
+      <a class="btn btn-small" href="#" data-cv download hidden>Download CV &darr;</a>
+      <button class="burger" type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </nav>
+  </header>
+  <main id="main">
+<noscript><p class="notice">Please turn on JavaScript to view this portfolio.</p></noscript>
+<section id="home" class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kicker" data-text="tagline"></p>
+      <h1 id="headline">Oluwafemi Glory Samuel</h1>
+      <p class="lead" data-text="intro"></p>
+      <div class="actions"><a class="btn" href="#projects">Explore case studies &rarr;</a><a class="btn btn-ghost" href="#contact">Start a conversation</a></div>
+      <p class="open" data-text="availability"></p>
+    </div>
+    <figure class="portrait"><img id="photo" src="assets/profile.svg" alt="Portrait of Oluwafemi Glory Samuel" /></figure>
+  </div>
+  <div class="wrap"><div class="focus"><a href="#projects"><i class="fas fa-chart-line" aria-hidden="true"></i><span><strong>Data Analysis</strong><small>Actionable insight</small></span></a><a href="#projects"><i class="fas fa-chart-pie" aria-hidden="true"></i><span><strong>Visualization</strong><small>Dashboards &amp; stories</small></span></a><a href="#projects"><i class="fas fa-broom" aria-hidden="true"></i><span><strong>Data Cleaning</strong><small>Reliable datasets</small></span></a><a href="#capabilities"><i class="fas fa-calculator" aria-hidden="true"></i><span><strong>Statistics</strong><small>Evidence, not guesses</small></span></a><a href="#projects"><i class="fas fa-wave-square" aria-hidden="true"></i><span><strong>Forecasting</strong><small>Predictive modeling</small></span></a><a href="#contact"><i class="fas fa-briefcase" aria-hidden="true"></i><span><strong>Business Insight</strong><small>Better decisions</small></span></a></div></div>
+</section>
 
-    <main>
-      <!-- Hero Section -->
-      <section id="home" class="hero">
-        <div class="hero-content">
-          <h1>
-            Hello, I'm <span class="highlight">Oluwafemi Glory Samuel</span>
-          </h1>
-          <p class="typing-text"></p>
-          <div class="hero-buttons">
-            <a href="#projects" class="btn btn-primary">View Projects</a>
-            <a href="#contact" class="btn btn-outline">Contact Me</a>
-          </div>
-        </div>
-        <div class="hero-shape"></div>
-      </section>
+<section id="projects" class="section cream">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Case studies</p><h2>One portfolio. Real questions, clear answers.</h2></div><p>Sales, customers, markets and data quality. Each case study sets out the question, the method, the findings and their limits.</p></div>
+    <div class="filters"><div class="group" id="f-cap"><span>Capability</span></div><div class="group" id="f-domain"><span>Domain</span></div><output id="count"></output></div>
+    <div class="cards"></div>
+    <p id="empty" class="muted" hidden>No case study matches both filters. Choose "All" in one of them.</p>
+  </div>
+</section>
 
-      <!-- About Section -->
-      <section id="about" class="about">
-        <div class="container">
-          <h2 class="section-title">About Me</h2>
-          <div class="about-content">
-            <div class="about-text">
-              <p>
-                I'm a passionate data analyst with 3+ years of experience
-                transforming raw data into actionable insights. I specialize in
-                statistical analysis, data visualization, and predictive
-                modeling to help businesses make data-driven decisions.
-              </p>
-              <p>
-                My approach combines technical expertise with a keen business
-                acumen, ensuring that complex data stories are communicated
-                clearly to stakeholders at all levels.
-              </p>
-            </div>
-            <div class="about-stats">
-              <div class="stat-item">
-                <span class="stat-number">20+</span>
-                <span class="stat-label">Projects Completed</span>
-              </div>
-              <div class="stat-item">
-                <span class="stat-number">15+</span>
-                <span class="stat-label">Happy Clients</span>
-              </div>
-              <div class="stat-item">
-                <span class="stat-number">4</span>
-                <span class="stat-label">Industries Served</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+<section id="capabilities" class="section navy">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Capabilities &amp; technology</p><h2>From messy data to clear decisions.</h2></div><p>The tools I use to clean, analyze, model and present data.</p></div>
+    <div class="caps" id="skills"></div>
+    <div class="stack"><div><h4>Programming</h4><p>Python &middot; R &middot; SQL</p></div><div><h4>Libraries</h4><p>Pandas &middot; Matplotlib &middot; Seaborn &middot; ggplot2</p></div><div><h4>BI &amp; Reporting</h4><p>Power BI &middot; Tableau &middot; Excel</p></div><div><h4>Methods</h4><p>EDA &middot; Cohort analysis &middot; Time series &middot; Data cleaning</p></div></div>
+  </div>
+</section>
 
-      <!-- Skills Section -->
-      <section id="skills" class="skills">
-        <div class="container">
-          <h2 class="section-title">Technical Skills</h2>
-          <div class="skills-grid">
-            <div class="skill-card">
-              <i class="fab fa-python"></i>
-              <h3>Python</h3>
-              <div class="skill-bar">
-                <div class="skill-level" style="width: 90%"></div>
-              </div>
-            </div>
-            <div class="skill-card">
-              <i class="fas fa-chart-line"></i>
-              <h3>Tableau</h3>
-              <div class="skill-bar">
-                <div class="skill-level" style="width: 85%"></div>
-              </div>
-            </div>
-            <div class="skill-card">
-              <i class="fas fa-database"></i>
-              <h3>SQL</h3>
-              <div class="skill-bar">
-                <div class="skill-level" style="width: 95%"></div>
-              </div>
-            </div>
-            <div class="skill-card">
-              <i class="fab fa-r-project"></i>
-              <h3>R</h3>
-              <div class="skill-bar">
-                <div class="skill-level" style="width: 80%"></div>
-              </div>
-            </div>
-            <div class="skill-card">
-              <i class="fas fa-chart-pie"></i>
-              <h3>Power BI</h3>
-              <div class="skill-bar">
-                <div class="skill-level" style="width: 85%"></div>
-              </div>
-            </div>
-            <div class="skill-card">
-              <i class="fas fa-file-excel"></i>
-              <h3>Excel</h3>
-              <div class="skill-bar">
-                <div class="skill-level" style="width: 90%"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+<section id="about" class="section paper">
+  <div class="wrap about">
+    <div class="quote"><p class="eyebrow">How I work</p><blockquote data-text="quote"></blockquote></div>
+    <div>
+      <div id="about-text"></div>
+      <dl class="stats" id="stats"></dl>
+    </div>
+  </div>
+</section>
 
-      <!-- Projects Section -->
-      <section id="projects" class="projects">
-        <div class="container">
-          <h2 class="section-title">Featured Projects</h2>
-          <div class="projects-grid">
-            <div class="project-card">
-              <div class="project-image" style="background-color: #e6f0ff">
-                <i class="fas fa-chart-bar fa-4x" style="color: #1e3a8a"></i>
-              </div>
-              <div class="project-info">
-                <h3>Superstore Profitability Analysis</h3>
-                <p>
-                  Analyzed sales and profit data to identify trends and
-                  opportunities for improvement using Python and Power BI.
-                </p>
-                <div class="project-tags">
-                  <span>Python</span>
-                  <span>Power BI</span>
-                  <span>EDA</span>
-                </div>
-                <a
-                  href="https://github.com/OLUWAGBOTEMI009/SuperStore-Profitability-Analysis"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-primary project-btn"
-                  >View Project</a
-                >
-              </div>
-            </div>
-            <div class="project-card">
-              <div class="project-image" style="background-color: #e6f0ff">
-                <i class="fas fa-robot fa-4x" style="color: #1e3a8a"></i>
-              </div>
-              <div class="project-info">
-                <h3>Telco Customer Churn Analysis</h3>
-                <p>
-                  Exploratory data analysis to identify key drivers of customer
-                  churn using Python.
-                </p>
-                <div class="project-tags">
-                  <span>Python</span>
-                  <span>Pandas</span>
-                  <span>Cohort Analysis</span>
-                  <span>Business Insights</span>
-                </div>
-                <a
-                  href="https://github.com/OLUWAGBOTEMI009/Telco-Customer-Churn-Analysis"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-primary project-btn"
-                  >View Project</a
-                >
-              </div>
-            </div>
-            <div class="project-card">
-              <div class="project-image" style="background-color: #e6f0ff">
-                <i class="fas fa-chart-line fa-4x" style="color: #1e3a8a"></i>
-              </div>
-              <div class="project-info">
-                <h3>Stock Market Analysis</h3>
-                <p>
-                  Time series analysis and forecasting of stock prices using R
-                  and ggplot2.
-                </p>
-                <div class="project-tags">
-                  <span>R</span>
-                  <span>Forecast</span>
-                </div>
-                <a
-                  href="https://github.com/OLUWAGBOTEMI009/Stock-Market-Analysis"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-primary project-btn"
-                  >View Project</a
-                >
-              </div>
-            </div>
-            <div class="project-card">
-              <div class="project-image" style="background-color: #e6f0ff">
-                <i class="fas fa-robot fa-4x" style="color: #1e3a8a"></i>
-              </div>
-              <div class="project-info">
-                <h3>Cafe data cleaning</h3>
-                <p>
-                  Data cleaning and preprocessing for a cafe dataset using
-                  Python.
-                </p>
-                <div class="project-tags">
-                  <span>Python</span>
-                  <span>Pandas</span>
-                </div>
-                <a
-                  href="https://github.com/OLUWAGBOTEMI009/Projects/blob/fb8d623532863802d83eb9418d1082d4ec4fb5a0/Cafe_Sales%20Data_Cleanig.md"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-primary project-btn"
-                  >View Project</a
-                >
-              </div>
-            </div>
-            <div class="project-card">
-              <div class="project-image" style="background-color: #e6f0ff">
-                <i class="fas fa-chart-bar fa-4x" style="color: #1e3a8a"></i>
-              </div>
-              <div class="project-info">
-                <h3>Nigeria Food Price Monitoring</h3>
-                <p>
-                  Analyzed food price data across Nigerian states and markets to
-                  uncover regional disparities, seasonal volatility, and
-                  inflation-like trends using Python and Power BI.
-                </p>
-                <div class="project-tags">
-                  <span>Python</span>
-                  <span>Power BI</span>
-                  <span>Excel</span>
-                </div>
-                <a
-                  href="https://github.com/OLUWAGBOTEMI009/Nigeria-Food-Price-Monitoring"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-primary project-btn"
-                  >View Project</a
-                >
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+<section id="experience" class="section cream">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Selected experience</p><h2>Where the work has happened.</h2></div><p>The roles behind the portfolio.</p></div>
+    <ol class="timeline" id="timeline"></ol>
+  </div>
+</section>
 
-      <!-- Contact Section -->
-      <section id="contact" class="contact">
-        <div class="container">
-          <h2 class="section-title">Get In Touch</h2>
-          <div class="contact-content">
-            <div class="contact-info">
-              <div class="contact-item">
-                <i class="fas fa-envelope"></i>
-                <span>oluwafemiglorysamuel@gmail.com</span>
-              </div>
-              <div class="contact-item">
-                <i class="fas fa-phone"></i>
-                <span>+2349025791312</span>
-              </div>
-              <div class="contact-item">
-                <i class="fas fa-map-marker-alt"></i>
-                <span>Lagos, Nigeria</span>
-              </div>
-              <div class="social-links">
-                <a
-                  href="https://www.linkedin.com/in/glory-oluwafemi-020919248"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  ><i class="fab fa-linkedin-in"></i
-                ></a>
-                <a
-                  href="https://github.com/OLUWAGBOTEMI009/Projects"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  ><i class="fab fa-github"></i
-                ></a>
-                <a href="#" target="_blank" rel="noopener noreferrer"
-                  ><i class="fab fa-instagram"></i
-                ></a>
-              </div>
-            </div>
-            <form class="contact-form" id="contactForm">
-              <input type="text" placeholder="Your Name" required />
-              <input type="email" placeholder="Your Email" required />
-              <textarea rows="5" placeholder="Your Message" required></textarea>
-              <button type="submit" class="btn btn-primary">
-                Send Message
-              </button>
-            </form>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <!-- Footer -->
-    <footer>
-      <p>&copy; 2026 Oluwafemi Glory Samuel. All rights reserved.</p>
-    </footer>
-
-    <script src="script.js"></script>
-  </body>
+<section id="contact" class="section navy">
+  <div class="wrap contact">
+    <div>
+      <p class="eyebrow">Start a conversation</p>
+      <h2>Have data that should be telling you more?</h2>
+      <p>I'm open to roles, freelance projects and collaborations where data needs to become useful action.</p>
+      <div id="contact-rows"></div>
+    </div>
+    <form action="https://formspree.io/f/mgaajayw" method="POST">
+      <h3 class="full">Send a message</h3>
+      <label>Name<input type="text" name="name" autocomplete="name" required /></label>
+      <label>Email<input type="email" name="email" autocomplete="email" required /></label>
+      <label>Organization<input type="text" name="organization" autocomplete="organization" /></label>
+      <label>Project type<select name="project_type" required><option value="">Select one</option><option>Job role</option><option>Consulting</option><option>Freelance project</option><option>Collaboration</option><option>Other</option></select></label>
+      <label class="full">Message<textarea name="message" rows="5" required></textarea></label>
+      <button class="btn full" type="submit">Send message &rarr;</button>
+    </form>
+  </div>
+</section>
+  </main>
+  <footer><div class="wrap"><p>&copy; 2026 Oluwafemi Glory Samuel &middot; Data Analyst</p><ul><li><a href="#projects">Work</a></li><li><a href="#capabilities">Capabilities</a></li><li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li><li><a href="#contact">Contact</a></li></ul></div></footer>
+  <script src="script.js"></script>
+</body>
 </html>
