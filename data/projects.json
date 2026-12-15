@@ -126,7 +126,7 @@
       "limits": "This is exploratory analysis, not a predictive model. A 5-point churn reduction in the highest-risk segment would keep about 106 customers, roughly $111,000 a year at $87.02 a month. That is a scenario, not a measured result."
     },
     {
-      "published": true,
+      "published": false,
       "title": "Nigeria Food Price Monitoring",
       "id": "food-prices",
       "domain": "Markets",
@@ -190,21 +190,12 @@
       ],
       "label": "Time Series",
       "summary": "Time series analysis and forecasting of stock prices using R and ggplot2.",
-      "finding": "",
       "tools": [
         "R",
         "ggplot2",
         "Forecast"
       ],
-      "cover": "assets/uploads/stocks.svg",
-      "github": "",
-      "question": "",
-      "data": "",
-      "method": "",
-      "facts": [],
-      "charts": [],
-      "recommendations": [],
-      "limits": ""
+      "cover": "assets/uploads/stocks.svg"
     },
     {
       "published": true,
