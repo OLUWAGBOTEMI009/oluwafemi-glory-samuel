@@ -141,7 +141,7 @@
         "Python"
       ],
       "cover": "assets/uploads/food-index.png",
-      "github": "https://github.com/OLUWAGBOTEMI009/Nigeria-Food-Price-Monitoring",
+      "github": "https://github.com/OLUWAGBOTEMI009/Nigeria-Food-Price-Monitoring/",
       "question": "How do food prices differ across items, states and outlets, and how are they moving?",
       "data": "Nigerian food price records by date, state, local government area, outlet type and food item, November 2024 to June 2025.",
       "method": "Removed duplicate rows, derived month and year fields, compared prices by item, state and outlet type, measured volatility with the coefficient of variation and built a simple price index.",
