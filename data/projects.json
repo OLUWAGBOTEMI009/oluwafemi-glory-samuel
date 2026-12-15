@@ -126,7 +126,7 @@
       "limits": "This is exploratory analysis, not a predictive model. A 5-point churn reduction in the highest-risk segment would keep about 106 customers, roughly $111,000 a year at $87.02 a month. That is a scenario, not a measured result."
     },
     {
-      "published": false,
+      "published": true,
       "title": "Nigeria Food Price Monitoring",
       "id": "food-prices",
       "domain": "Markets",
@@ -136,11 +136,9 @@
       ],
       "label": "Food Prices",
       "summary": "Analyzed food price data across Nigerian states and markets to uncover regional disparities, price volatility, and inflation-like trends using Python and Power BI.",
-      "finding": "The average price index fell about 9% between November 2024 and June 2025.",
+      "finding": "The average price index fell about 9% between November 2024 and June 2025 (from 100 to 91.2), after a small rise in December. Using retail prices only gives the same result (100 to 90.9).\n\nPrices varied most for maize (yellow and white, about 50% each) and least for garri (about 14%). Sorghum (about 35%) and yam (about 30%) came next. This spread includes differences between places as well as over time.\n\nPrices differ widely by state. The average white maize price was about 3.3 times higher in Imo (about 2,051) than in Gombe (about 621). Imported rice ranged from about 1,683 in Ogun to about 3,208 in Akwa Ibom, and garri varied least, from about 726 in Rivers to about 996 in Anambra.\n\nOutlet types also differ. See the charts in the notebook.",
       "tools": [
-        "Python",
-        "Power BI",
-        "Excel"
+        "Python"
       ],
       "cover": "assets/uploads/food-index.png",
       "github": "https://github.com/OLUWAGBOTEMI009/Nigeria-Food-Price-Monitoring",
@@ -178,7 +176,7 @@
         "Compare states and outlet types before choosing where to buy.",
         "Collect a longer series before drawing conclusions about seasons."
       ],
-      "limits": "Eight months of data cannot establish a seasonal pattern. The index is a simple average across items and is not an official inflation measure."
+      "limits": "Eight months of data cannot show a seasonal pattern.\n\nNovember 2024 holds only about 17,000 rows (from 26 November), against 95,000 to 149,000 in other months, so the base month is a partial month.\n\nRetail, wholesale, and farmgate prices are averaged together, and prices for different items are in different units. Treat the index as a rough guide.\n\nThe index is a simple average of raw prices across items. It is not an official inflation measure, and it can move if the mix of items, states, or outlets surveyed changes from month to month."
     },
     {
       "published": false,
