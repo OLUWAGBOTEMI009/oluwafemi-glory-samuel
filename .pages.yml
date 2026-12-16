@@ -17,7 +17,7 @@ content:
           - { name: published, label: Show on website, type: boolean, default: false }
           - { name: title, label: Title, type: string, required: true }
           - { name: id, label: "Web address name, e.g. sales-forecast", type: string }
-          - { name: domain, label: Domain, type: select, options: { values: [Business, Markets, Health, Finance, Other] } }
+          - { name: domain, label: Domain, type: select, options: { values: [Business, Markets, Education, Health, Finance, Other] } }
           - { name: capabilities, label: Capabilities, type: select, options: { multiple: true, values: [Analysis, Visualization, Forecasting, Data Preparation] } }
           - { name: label, label: "Topic, e.g. Customer Retention", type: string }
           - { name: summary, label: Short summary, type: text }
