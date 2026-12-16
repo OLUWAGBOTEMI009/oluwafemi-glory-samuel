@@ -179,21 +179,43 @@
       "limits": "Eight months of data cannot show a seasonal pattern.\n\nNovember 2024 holds only about 17,000 rows (from 26 November), against 95,000 to 149,000 in other months, so the base month is a partial month.\n\nRetail, wholesale, and farmgate prices are averaged together, and prices for different items are in different units. Treat the index as a rough guide.\n\nThe index is a simple average of raw prices across items. It is not an official inflation measure, and it can move if the mix of items, states, or outlets surveyed changes from month to month."
     },
     {
-      "published": false,
-      "title": "Stock Market Analysis",
-      "id": "stocks",
-      "domain": "Markets",
+      "published": true,
+      "title": "FUOYE Graduating Students Dashboard",
+      "id": "fuoye-dashboard",
+      "domain": "Education",
       "capabilities": [
-        "Forecasting"
+        "Visualization",
+        "Analysis"
       ],
-      "label": "Time Series",
-      "summary": "Time series analysis and forecasting of stock prices using R and ggplot2.",
+      "label": "Education",
+      "summary": "An interactive Power BI dashboard showing how the 2024 graduating class of the Federal University Oye-Ekiti is distributed by grade, gender and department.",
+      "finding": "39.8% of 5,840 graduates earned a First Class or Second Class Upper.",
       "tools": [
-        "R",
-        "ggplot2",
-        "Forecast"
+        "Power BI",
+        "Power Query",
+        "Excel"
       ],
-      "cover": "assets/uploads/stocks.svg"
+      "cover": "assets/uploads/FUOYE Senate background.png",
+      "github": "https://github.com/OLUWAGBOTEMI009/Fuoye-2024-senate-list",
+      "question": "How are grades distributed across the university and within each department?",
+      "data": "5,840 graduating students across 52 departments, with department, gender, and degree classification. ",
+      "method": "Cleaned and checked the list, then built a Power BI dashboard with grade cards, grade charts, a gender split, a department filter and a top 10 department chart.",
+      "facts": [
+        {
+          "value": "5,840 (graduating students), 39.8% (First Class or Second Class Upper), 52 (departments)"
+        }
+      ],
+      "charts": [
+        {
+          "image": "assets/uploads/FUOYE Senate background-1.png",
+          "title": "FUOYE 2024 NYSC SENATE LIST",
+          "caption": "Grade distribution, gender split, and the 10 largest departments."
+        }
+      ],
+      "recommendations": [
+        "Collect the data yearly to perform trend analysis."
+      ],
+      "limits": "One graduating class, so this is a snapshot, not a trend. Percentages for small departments swing with a few students."
     },
     {
       "published": true,
