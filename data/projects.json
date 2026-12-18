@@ -213,9 +213,11 @@
         }
       ],
       "recommendations": [
-        "Collect the data yearly to perform trend analysis."
+        "Review the departments with the most Third Class degrees. Economics and Development Studies (30.6%), Peace Studies and Conflict Resolution (28.6%) and Political Science (23.2%) had the highest Third Class shares among departments with 50 or more graduates.",
+        "Look into the gap between departments. The share earning a First Class or Second Class Upper ranges from about 10% in Linguistics to 65% in Theatre and Media Arts. Check whether the gap comes from teaching, assessment standards or marking practice.",
+        "Add earlier years to the dashboard. This is one graduating class, so a snapshot can't show whether any of this is improving or getting worse."
       ],
-      "limits": "One graduating class, so this is a snapshot, not a trend. Percentages for small departments swing with a few students."
+      "limits": "Small departments swing a lot with a few students, so department comparisons only use departments with 50 or more graduates."
     },
     {
       "published": true,
